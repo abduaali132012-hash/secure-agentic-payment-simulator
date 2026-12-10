@@ -1,0 +1,980 @@
+{
+  "info": {
+    "_postman_id": "ea9af8b0-5ce6-4493-b10b-6ccd94a02210",
+    "name": "Secure Agentic Payment Simulator API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60211267",
+    "_collection_link": "https://go.postman.co/collection/60211267-ea9af8b0-5ce6-4493-b10b-6ccd94a02210?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is under 500ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Health response has the correct body\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.eql({\r",
+              "        status: \"healthy\"\r",
+              "    });\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "01 - Health Check",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/health",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "date",
+              "value": "Wed, 09 Dec 2026 10:47:35 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "20"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"healthy\"\n}"
+        },
+        {
+          "name": "01 - Health Check",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/health",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "date",
+              "value": "Wed, 09 Dec 2026 11:06:41 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "20"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"healthy\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "02 - API Root",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is under 500ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"API root status is running\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.status).to.eql(\"running\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"API root has the correct welcome message\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.message).to.eql(\r",
+              "        \"Welcome to the Secure Agentic Payment Simulator API\"\r",
+              "    );\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "02 - API Root",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "date",
+              "value": "Wed, 09 Dec 2026 10:50:30 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "84"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"message\": \"Welcome to the Secure Agentic Payment Simulator API\",\n    \"status\": \"running\"\n}"
+        },
+        {
+          "name": "02 - API Root",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "date",
+              "value": "Wed, 09 Dec 2026 12:17:16 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "84"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"message\": \"Welcome to the Secure Agentic Payment Simulator API\",\n    \"status\": \"running\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "01 - Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is under 500ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Health response has the correct body\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.eql({\r",
+              "        status: \"healthy\"\r",
+              "    });\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "01 - Health Check",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/health",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "",
+          "header": [
+            {
+              "key": "date",
+              "value": "Wed, 09 Dec 2026 10:47:35 GMT",
+              "uuid": "4534a7e3-1cba-4604-b0bc-aa0d2886aad6"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn",
+              "uuid": "097245bb-944f-421e-90b6-60ff5c83634a"
+            },
+            {
+              "key": "content-length",
+              "value": "20",
+              "uuid": "a09325e9-3cbb-4a6a-9406-c4272da25c35"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json",
+              "uuid": "b0700da2-00c0-438c-b286-578e903a9c3c"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"status\": \"healthy\"\n}"
+        },
+        {
+          "name": "01 - Health Check",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/health",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "",
+          "header": [
+            {
+              "key": "date",
+              "value": "Wed, 09 Dec 2026 11:06:41 GMT",
+              "uuid": "8183c91e-e592-4b50-be1e-d5e908076ee7"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn",
+              "uuid": "4e52c414-6838-4b8e-9463-ee7a6d0e3532"
+            },
+            {
+              "key": "content-length",
+              "value": "20",
+              "uuid": "1f517c76-43f2-492b-b72b-948fa3de1e41"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json",
+              "uuid": "e6cbdccf-2b17-4dd7-ba09-d9e2a7a6523f"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"status\": \"healthy\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "02 - API Root",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "02 - API Root",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "date",
+              "value": "Wed, 09 Dec 2026 10:50:30 GMT",
+              "uuid": "696c08e3-3006-45a8-ac74-02b781da3ecf"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn",
+              "uuid": "45d89655-2d95-4f99-9e10-bf6a1c11461b"
+            },
+            {
+              "key": "content-length",
+              "value": "84",
+              "uuid": "a4108146-ed10-4b3f-a2df-604b44dadcaf"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json",
+              "uuid": "866d26b8-4999-4d57-b2ec-8140d1bd39d7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"message\": \"Welcome to the Secure Agentic Payment Simulator API\",\n    \"status\": \"running\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "02 - API Root",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is under 500ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"API root status is running\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.status).to.eql(\"running\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"API root has the correct welcome message\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    pm.expect(response.message).to.eql(\r",
+              "        \"Welcome to the Secure Agentic Payment Simulator API\"\r",
+              "    );\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "02 - API Root",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "date",
+              "value": "Wed, 09 Dec 2026 12:20:38 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "84"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"message\": \"Welcome to the Secure Agentic Payment Simulator API\",\n    \"status\": \"running\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "03 - Create Approved Payment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is under 500ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Payment is approved\", function () {\r",
+              "    pm.expect(response.decision).to.eql(\"APPROVED\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Payment merchant is Amazon\", function () {\r",
+              "    pm.expect(response.merchant).to.eql(\"Amazon\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Payment amount is 25\", function () {\r",
+              "    pm.expect(response.amount).to.eql(25);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Payment ID is a number\", function () {\r",
+              "    pm.expect(response.id).to.be.a(\"number\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Created_at is a valid timestamp\", function () {\r",
+              "    pm.expect(response.created_at).to.be.a(\"string\");\r",
+              "    pm.expect(Date.parse(response.created_at)).to.not.be.NaN;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Payment is not deleted\", function () {\r",
+              "    pm.expect(response.is_deleted).to.eql(0);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.environment.set(\"payment_id\", response.id);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"merchant\": \"Amazon\",\r\n    \"amount\": 25.00\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/payments",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "payments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Get Payment by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 or 404\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 404]);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Response time is under 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "const rawPaymentId = pm.environment.get(\"payment_id\");",
+              "const savedPaymentId = Number(rawPaymentId);",
+              "",
+              "pm.test(\"Environment payment_id is a valid number\", function () {",
+              "    pm.expect(rawPaymentId).to.not.be.oneOf([undefined, null, \"\"]);",
+              "    pm.expect(Number.isFinite(savedPaymentId)).to.eql(true);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.test(\"Payment ID matches environment variable\", function () {",
+              "        pm.expect(response.id).to.eql(savedPaymentId);",
+              "    });",
+              "",
+              "    pm.test(\"Merchant is Amazon\", function () {",
+              "        pm.expect(response.merchant).to.eql(\"Amazon\");",
+              "    });",
+              "",
+              "    pm.test(\"Amount is 25\", function () {",
+              "        pm.expect(response.amount).to.eql(25);",
+              "    });",
+              "",
+              "    pm.test(\"Decision is APPROVED\", function () {",
+              "        pm.expect(response.decision).to.eql(\"APPROVED\");",
+              "    });",
+              "",
+              "    pm.test(\"Payment is not deleted\", function () {",
+              "        pm.expect(response.is_deleted).to.eql(0);",
+              "    });",
+              "} else if (pm.response.code === 404) {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.test(\"Error response includes detail message\", function () {",
+              "        pm.expect(response).to.have.property(\"detail\");",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/payments/{{payment_id}}",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "payments",
+            "{{payment_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Get All Payments",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "const payments = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Response is an array\", function () {\r",
+              "    pm.expect(payments).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "const activePayment = payments.find(function (payment) {\r",
+              "    return payment.is_deleted === 0;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"An active payment exists\", function () {\r",
+              "    pm.expect(activePayment).to.exist;\r",
+              "});\r",
+              "\r",
+              "if (activePayment) {\r",
+              "    pm.environment.set(\"payment_id\", String(activePayment.id));\r",
+              "\r",
+              "    console.log(\"Selected active payment ID:\", activePayment.id);\r",
+              "    console.log(\"Merchant:\", activePayment.merchant);\r",
+              "    console.log(\"Amount:\", activePayment.amount);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/payments",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "payments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Delete Payment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 or 404\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 404]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is under 500ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "if (pm.response.code === 200) {\r",
+              "    pm.test(\"Success message is correct\", function () {\r",
+              "        pm.expect(response.message).to.eql(\"Payment deleted successfully\");\r",
+              "    });\r",
+              "\r",
+              "    pm.test(\"Deleted payment ID matches environment\", function () {\r",
+              "        const savedPaymentId = Number(pm.environment.get(\"payment_id\"));\r",
+              "        pm.expect(response.payment_id).to.eql(savedPaymentId);\r",
+              "    });\r",
+              "}\r",
+              "\r",
+              "if (pm.response.code === 404) {\r",
+              "    pm.test(\"Already-deleted payment returns correct error\", function () {\r",
+              "        pm.expect(response.detail).to.eql(\"Payment not found\");\r",
+              "    });\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/payments/{{payment_id}}",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "payments",
+            "{{payment_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ]
+}
