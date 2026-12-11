@@ -2,7 +2,7 @@
 
 ## Project
 
-## Secure Agentic Payment Simulator
+**Secure Agentic Payment Simulator**
 
 ![Secure Agentic Payment Simulator Swagger UI](../docs/screenshots/swagger-ui.png)
 
@@ -21,10 +21,10 @@ The report documents automated API testing for the Secure Agentic Payment Simula
 | Passed Assertions | 45 |
 | Failed Tests | 0 |
 | Skipped Tests | 0 |
-| prerequire Scripts | 10 |
+| Prerequest Scripts | 10 |
 | Test Scripts | 17 |
-| Total Run Duration | 836 ms |
-| Average Response Time | 9 ms |
+| Total Run Duration | 998 ms |
+| Average Response Time | 19 ms |
 
 ## Tools and Technologies
 
@@ -45,7 +45,7 @@ The report documents automated API testing for the Secure Agentic Payment Simula
 From the project root directory, run:
 
 ```powershell
-unicorn app.main:app --reload
+uvicorn app.main:app --reload
 ```
 
 Keep this terminal running.
