@@ -1,9 +1,13 @@
 # Newman API Test Report
 
 ## Project
-**Secure Agentic Payment Simulator**
+
+## Secure Agentic Payment Simulator
+
+![Secure Agentic Payment Simulator Swagger UI](../docs/screenshots/swagger-ui.png)
 
 ## Overview
+
 This directory contains the HTML test report generated using **Newman**, the command-line runner for Postman.
 
 The report documents automated API testing for the Secure Agentic Payment Simulator FastAPI service, including health checks, payment creation, payment retrieval, policy evaluation, immutable payment record protection, and soft deletion.
@@ -17,7 +21,7 @@ The report documents automated API testing for the Secure Agentic Payment Simula
 | Passed Assertions | 45 |
 | Failed Tests | 0 |
 | Skipped Tests | 0 |
-| Prerequest Scripts | 10 |
+| prerequire Scripts | 10 |
 | Test Scripts | 17 |
 | Total Run Duration | 836 ms |
 | Average Response Time | 9 ms |
@@ -41,7 +45,7 @@ The report documents automated API testing for the Secure Agentic Payment Simula
 From the project root directory, run:
 
 ```powershell
-uvicorn app.main:app --reload
+unicorn app.main:app --reload
 ```
 
 Keep this terminal running.
